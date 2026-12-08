@@ -1,5 +1,4 @@
-@import "tailwindcss";
-@plugin "@tailwindcss/typography";
+/* Design tokens (carried over from the former Tailwind @theme). */
 
 /* iosevka-latin-400-normal */
 @font-face {
@@ -10,22 +9,18 @@
   src: url(https://cdn.jsdelivr.net/fontsource/fonts/iosevka@latest/latin-400-normal.woff2) format('woff2'), url(https://cdn.jsdelivr.net/fontsource/fonts/iosevka@latest/latin-400-normal.woff) format('woff');
 }
 
-@theme {
+:root {
   --font-display: "IBM Plex Sans", sans-serif;
-  --font-body: "Cambria", serif;
+  --font-body: "Libertinus Serif", "Cambria", serif;
   --font-mono: "Iosevka";
 
-  --color-background: var(--background);
-  --color-body: var(--body);
-  --color-link: var(--link);
-
-}
-
-:root {
   --background: rgb(255, 255, 255);
   --body: rgb(32, 29, 29);
   --link: #454545;
 
+  --color-background: var(--background);
+  --color-body: var(--body);
+  --color-link: var(--link);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -34,20 +29,4 @@
     --body: rgb(222, 211, 211);
     --link: rgb(137, 189, 244);
   }
-}
-
-div.sourceCode {
-  @apply rounded-lg p-2 !my-6 text-sm;
-}
-
-.article-body > * {
-  @apply mb-4;
-}
-
-.article-body a {
-  @apply text-link underline;
-}
-
-.article-body ul {
-  @apply list-disc list-inside;
 }

@@ -2,7 +2,6 @@
 _site/
 _cache/
 dist-newstyle/
-node_modules/
 
 # Git
 .git/
@@ -21,4 +20,5 @@ Thumbs.db
 
 # Docker
 Dockerfile
-.dockerignore
+.dockerignore_build/
+_opam/

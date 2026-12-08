@@ -1,0 +1,17 @@
+@import "syntax-light.css" (prefers-color-scheme: light);
+@import "syntax-dark.css" (prefers-color-scheme: dark);
+
+/* Code font (Tailwind's preflight used to apply --font-mono). */
+code, kbd, samp, pre {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+/* Code block box (was: rounded-lg p-2 !my-6 text-sm). */
+div.sourceCode {
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  margin-top: 1.5rem !important;
+  margin-bottom: 1.5rem !important;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+}
