@@ -187,13 +187,13 @@ let to_html source =
   in
   doc |> smart_punctuation |> Cmarkit_renderer.doc_to_string renderer
 
-(* Hakyll's [teaserField]: everything before [<!--more-->]. *)
-let teaser html =
+(* Everything before [<!--more-->] (like Hakyll's [teaserField]). *)
+let teaser source =
   let marker = "<!--more-->" in
-  let lm = String.length marker and lh = String.length html in
+  let lm = String.length marker and lh = String.length source in
   let rec find i =
     if i + lm > lh then None
-    else if String.sub html i lm = marker then Some (String.sub html 0 i)
+    else if String.sub source i lm = marker then Some (String.sub source 0 i)
     else find (i + 1)
   in
   find 0

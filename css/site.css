@@ -1,0 +1,101 @@
+/* Site-specific additions on top of tufte.css. */
+
+/* Typeface: replace Tufte's et-book with the --font-body token. */
+body {
+  font-family: var(--font-body);
+}
+
+/* Body text: 18px instead of Tufte's 21px (1.4rem on a 15px root). */
+p,
+dl,
+ol,
+ul,
+blockquote {
+  font-size: 1.2rem;
+  line-height: 1.75rem;
+}
+
+/* Tufte uses et-book's old-style figures here; Libertinus has them built in. */
+.numeral,
+.sidenote-number:after,
+.sidenote:before {
+  font-family: var(--font-body);
+  font-variant-numeric: oldstyle-nums;
+}
+
+/* Header: site name + nav, aligned with the text column. */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  width: 55%;
+  padding-top: 2.5rem;
+  font-family: var(--font-display);
+}
+
+.site-header a:link,
+.site-header a:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-title {
+  font-size: 2rem;
+}
+
+.pronunciation {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.1rem;
+  opacity: 0.7;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 1rem;
+  margin-left: auto;
+  font-size: 1.1rem;
+}
+
+.site-header nav a[data-active] {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* The header already provides the top spacing Tufte gives articles. */
+article {
+  padding-top: 1rem;
+}
+
+article > h1 {
+  margin-top: 1.5rem;
+}
+
+/* Code blocks: keep them in the 55% text column. Tufte sizes [pre > code]
+   itself; here the outer div.sourceCode is the box, so let code fill it. */
+div.sourceCode {
+  width: 55%;
+  /* Tufte's code scale (its root is 15px, body text 1.4rem). */
+  font-size: 1rem;
+  line-height: 1.42;
+}
+
+div.sourceCode pre > code {
+  width: auto;
+  margin-left: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+code,
+pre > code {
+  font-family: var(--font-mono), Consolas, "Liberation Mono", monospace;
+}
+
+@media (max-width: 760px) {
+  .site-header,
+  div.sourceCode {
+    width: 100%;
+  }
+}

@@ -2,62 +2,50 @@
 title: Hi
 ---
 
-
-<p>My name is <span class="font-bold">Hubert Małkowski</span>. I like compilers, type theory and programming languages.</p>
+<section>
+<p>My name is <strong>Hubert Małkowski</strong>. I like compilers, type theory and programming languages.</p>
 
 <p>
-	At the moment I am studying computer science at <a href="https://edit.p.lodz.pl/en" class="underline">Łódź University of Technology</a>. 
-	In the evenings I work as a software developer at <a href="https://axeos.com/" class="underline">Axeos</a>.
+	At the moment I am studying computer science at <a href="https://edit.p.lodz.pl/en">Łódź University of Technology</a>.
+	In the evenings I work as a software developer at <a href="https://axeos.com/">Axeos</a>.
 </p>
 
-<br>
-<p>This website's title <span class="italic font-bold"> Okienko </span> - means "little window" in Polish.</p>
-<p>If you enjoy this little blog, you can subscribe to <a href="/atom.xml" class="text-link underline">RSS Feed</a>.</p>
-<br>
+<p>This website's title <em>Okienko</em> - means "little window" in Polish.</p>
+<p>If you enjoy this little blog, you can subscribe to <a href="/atom.xml">RSS Feed</a>.</p>
+</section>
 
+<section>
+<h2>Some of my projects</h2>
+<ul>
+	<li>
+		<a href="https://codeberg.org/hubertmalkowski/ESSA">ESSA</a> -
+		A statically typed functional language with Hindley–Milner inference, higher-kinded types and effect handlers.
+	</li>
+	<li>
+		<a href="https://codeberg.org/hubertmalkowski/querty">Querty</a> -
+		Query based build system written in Ocaml meant for writing compilers.
+	</li>
+	<li>
+		<a href="https://codeberg.org/hubertmalkowski/Bojka">Bojka</a> -
+		Small toy programming language with rank-n polymorphism
+	</li>
+	<li>
+		<a href="https://codeberg.org/hubertmalkowski/Szach">Szach</a> -
+		Chess engine written in <a href="https://oxcaml.org/get-oxcaml/">OxCaml</a>. It's bad at chess but it's fast. It can do zero-allocation alpha-beta search.
+	</li>
+</ul>
+</section>
 
+<section>
+<h2>Places where you can find me</h2>
+<ul>
+	<li><a rel="me" href="https://functional.cafe/@hubert">Mastodon</a></li>
+	<li><a rel="me" href="https://github.com/hubertmalkowski">Github</a></li>
+	<li><a rel="me" href="https://sr.ht/~hubertm/">Sourcehut</a></li>
+</ul>
+</section>
 
-<div class="pt-4">
-	<p class="font-bold">Some of my projects:</p>
-	<ul class="pt-1 list-disc list-inside">
-		<li>
-			<a href="https://codeberg.org/hubertmalkowski/ESSA" class="text-link text-lg">ESSA</a> -
-			A statically typed functional language with Hindley–Milner inference, higher-kinded types and effect handlers.
-
-		</li>
-		<li>
-			<a href="https://codeberg.org/hubertmalkowski/querty" class="text-link text-lg">Querty</a> -
-			Query based build system written in Ocaml meant for writing compilers.
-		</li>
-		<li>
-			<a href="https://codeberg.org/hubertmalkowski/Bojka" class="text-link text-lg">Bojka</a> -
-			Small toy programming language with rank-n polymorphism
-		</li>
-		<li>
-			<a href="https://codeberg.org/hubertmalkowski/Szach" class="text-link text-lg">Szach</a> -
-			Chess engine written in <a href="https://oxcaml.org/get-oxcaml/" class="underline">OxCaml</a>. It's bad at chess but it's fast. It can do zero-allocation alpha-beta search.
-		</li>
-	</ul>
-</div>
-<br>
-<div class="pt-4">
-	<p class="font-bold">Places where you can find me:</p>
-	<ul class="list-disc list-inside">
-		<li>
-			<a rel="me" class="text-link underline" href="https://functional.cafe/@hubert">Mastodon</a>
-		</li>
-		<li>
-			<a rel="me" class="text-link underline" href="https://github.com/hubertmalkowski">Github</a>
-		</li>
-		<li>
-			<a rel="me" class="text-link underline" href="https://sr.ht/~hubertm/">Sourcehut</a>
-		</li>
-	</ul>
-</div>
-
-<br>
-
-<div>
-<p class="font-bold">You can read some of my boring ramblings:</p>
-	{% include "templates/post-list.html" %}
-</div>
+<section>
+<h2>You can read some of my boring ramblings</h2>
+{% include "templates/post-list.html" %}
+</section>

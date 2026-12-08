@@ -55,6 +55,7 @@ type post = {
   meta : Post_meta.t;
   date : int * int * int;  (** taken from the file name, like Hakyll *)
   body : string;
+  teaser : string option;  (** Markdown before [<!--more-->], rendered *)
 }
 
 let post_route p = "posts/" ^ p.name ^ ".html"
@@ -79,10 +80,18 @@ let name_of_path path =
 
 let make_post path (meta, markdown) =
   let name = name_of_path path in
-  { name; meta; date = date_of_name name; body = String.trim (Markdown.to_html markdown) }
+  let render md = String.trim (Markdown.to_html md) in
+  {
+    name;
+    meta;
+    date = date_of_name name;
+    body = render markdown;
+    (* Cut the source, not the HTML, so the teaser stays well-formed. *)
+    teaser = Option.map render (Markdown.teaser markdown);
+  }
 
 let post_data p =
-  let teaser = Markdown.teaser p.body in
+  let teaser = p.teaser in
   Data.record
     [
       ("title", Data.string p.meta.title);
@@ -135,9 +144,7 @@ let copy_assets =
   fun cache ->
     Action.copy_directory ~into:target (Path.rel [ "images" ]) cache
     >>= Action.batch ~only:`Files
-          ~where:(fun p ->
-            Path.has_extension "css" p
-            && Path.basename p <> Some "input.css")
+          ~where:(Path.has_extension "css")
           (Path.rel [ "css" ])
           (Action.copy_file ~into:Path.(append target [ "css" ]))
 

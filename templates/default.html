@@ -5,7 +5,6 @@
         <meta http-equiv="x-ua-compatible" content="ie=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{{ title }} - Okienko (Hubert Małkowski)</title>
-        <link rel="stylesheet" href="/css/tailwindcss.css" />
 
         <meta name="description" content="Author: Hubert Małkowski">
         <meta name="Autor" content="Hubert Małkowski">
@@ -28,9 +27,12 @@
         <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Instrument+Serif:ital@0;1&family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
 
+        <link rel="stylesheet" href="/css/tufte.css" />
+        <link rel="stylesheet" href="/css/tokens.css" />
         <link rel="stylesheet" href="/css/syntax.css" />
+        <link rel="stylesheet" href="/css/site.css" />
         <meta name="google-site-verification" content="-KzR7Pzbd8TMvfHWTFWzjO0jd3_K_E37B6Ec__5O764" />
         <meta name="fediverse:creator" content="@hubert@functional.cafe">
         <!-- Opengraph-->
@@ -38,44 +40,21 @@
 
         <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 </head>
-<body class="bg-background text-body pb-8">
-    <div class="md:w-fit m-auto flex flex-col md:flex-row pt-4 max-md:px-4">
+<body>
+    <header class="site-header">
+        <a class="site-title" href="/">Okienko</a>
+        <span class="pronunciation">/ɔˈkjɛŋ.kɔ/</span>
+        <nav>
+            <a href="/"{% if active == "/index.html" %} data-active="true"{% endif %}>Home</a>
+            <a href="/blog.html"{% if active == "/blog.html" %} data-active="true"{% endif %}>Blog</a>
+            <!-- <a href="/contact.html">Contact</a> -->
+            <!-- <a href="/about.html">About</a> -->
+        </nav>
+    </header>
 
-
-        <header class="px-4 flex font-display max-md:mb-8 flex md:flex-col max-md:justify-between md:h-fit max-md:w-full md:sticky md:top-4">
-            <div class="logo flex flex-col md:items-end">
-                <a class="text-4xl" href="/">Okienko</a>
-                <span class="font-body text-body/90">/ɔˈkjɛŋ.kɔ/</span>
-
-            </div>
-
-            <nav class="pt-4 text-right">
-                <ul class="max-md:flex max-md:gap-2 ">
-                    <li>
-                        <a href="/"{% if active == "/index.html" %} data-active="true"{% endif %}>Home</a>
-                    </li>
-                    <li>
-
-                        <a href="/blog.html"{% if active == "/blog.html" %} data-active="true"{% endif %}>Blog</a>
-                    </li>
-                    <!-- <li> -->
-                    <!---->
-                    <!--     <a href="/contact.html">Contact</a> -->
-                    <!-- </li> -->
-                    <!-- <li> -->
-                    <!---->
-                    <!--     <a href="/about.html" >About</a> -->
-                    <!-- </li> -->
-                </ul>
-            </nav>
-        </header>
-
-
-        <main role="main" class="lg:w-208 max-w-full w-full px-4 md:pl-4 font-body md:pr-8 text-base">
-            <h1 class="text-5xl mb-4 text-balanced">{{ title }}</h1>
-            {{ yocaml_body | safe }}
-        </main>
-
-    </div>
+    <article>
+        <h1>{{ title }}</h1>
+        {{ yocaml_body | safe }}
+    </article>
 </body>
 </html>
