@@ -1,13 +1,16 @@
 # Build artifacts
 _site/
 _cache/
+_build/
+_opam/
 dist-newstyle/
 
 # Git
 .git/
 .gitignore
 
-# IDE files
+# Editor / tooling
+.claude/
 .vscode/
 .idea/
 *.swp
@@ -20,5 +23,4 @@ Thumbs.db
 
 # Docker
 Dockerfile
-.dockerignore_build/
-_opam/
+.dockerignore
