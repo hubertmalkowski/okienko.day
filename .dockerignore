@@ -21,4 +21,5 @@ Thumbs.db
 
 # Docker
 Dockerfile
-.dockerignore
+.dockerignore_build/
+_opam/

@@ -1,8 +1,8 @@
 <article>
     <section class="header mb-4 text-body/80">
-        Posted on $date$
+        Posted on {{ date }}
     </section>
     <section class="article-body">
-        $body$
+        {{ yocaml_body | safe }}
     </section>
 </article>

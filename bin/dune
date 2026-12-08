@@ -1,0 +1,12 @@
+(executable
+ (name okienko)
+ (public_name okienko)
+ (package okienko)
+ (libraries
+  yocaml
+  yocaml_unix
+  yocaml_yaml
+  yocaml_jingoo
+  yocaml_markdown
+  cmarkit
+  hilite))

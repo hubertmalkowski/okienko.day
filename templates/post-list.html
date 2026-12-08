@@ -1,13 +1,13 @@
 <ul>
-$for(posts)$
+{% for post in posts %}
         <li class="py-2">
-            <a href="$url$" class="text-3xl text-link">$title$</a>
+            <a href="{{ post.url }}" class="text-3xl text-link">{{ post.title }}</a>
             <div class="teaser text-body mt-2">
-                $if(teaser)$
-                    $teaser$
-                $endif$
+                {% if post.teaser %}
+                    {{ post.teaser | safe }}
+                {% endif %}
             </div>
-            <a href="$url$" class="text-link">Read more...</a>
+            <a href="{{ post.url }}" class="text-link">Read more...</a>
         </li>
-    $endfor$
+    {% endfor %}
 </ul>

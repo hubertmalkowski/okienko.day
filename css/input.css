@@ -1,5 +1,8 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+@source not "../bin";
+@source not "../templates/atom.xml";
+@source not "../Dockerfile";
 
 /* iosevka-latin-400-normal */
 @font-face {

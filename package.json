@@ -6,7 +6,7 @@
     "tailwindcss": "^4.1.18"
   },
   "scripts": {
-    "build": "tailwindcss -i css/input.css -o css/tailwindcss.css",
+    "build": "tailwindcss -i css/input.css -o css/tailwindcss.css --minify",
     "watch": "tailwindcss -i css/input.css -o css/tailwindcss.css --watch"
   }
 }

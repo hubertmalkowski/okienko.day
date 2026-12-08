@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+    <title>Okienko - Hubert Małkowski's blog</title>
+    <link href="{{ root }}/atom.xml" rel="self" />
+    <link href="{{ root }}" />
+    <id>{{ root }}/atom.xml</id>
+    <author>
+        <name>Hubert Małkowski</name>
+        
+        <email>hubert.malkowski@hey.com</email>
+        
+    </author>
+    <updated>{{ updated }}</updated>
+    {% for post in posts %}<entry>
+    <title>{{ post.title }}</title>
+    <link href="{{ root }}{{ post.url }}" />
+    <id>{{ root }}{{ post.url }}</id>
+    <published>{{ post.published }}</published>
+    <updated>{{ post.published }}</updated>
+    <summary type="html"><![CDATA[{{ post.description | safe }}]]></summary>
+</entry>
+{% endfor %}
+</feed>
