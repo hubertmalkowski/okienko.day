@@ -16,7 +16,8 @@
 
   --background: rgb(255, 255, 255);
   --body: rgb(32, 29, 29);
-  --link: #454545;
+  /* --link: #454545; */
+    --link: #8888FF;
 
   --color-background: var(--background);
   --color-body: var(--body);
@@ -27,6 +28,6 @@
   :root {
     --background: rgb(13, 13, 13);
     --body: rgb(222, 211, 211);
-    --link: rgb(137, 189, 244);
+    --link: #CCCCFF;
   }
 }

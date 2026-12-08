@@ -32,6 +32,8 @@ blockquote {
   width: 55%;
   padding-top: 2.5rem;
   font-family: var(--font-display);
+  /* color: var(--link); */
+
 }
 
 .site-header a:link,
@@ -49,6 +51,7 @@ blockquote {
 .site-title {
   font-size: 2rem;
   line-height: 1.1;
+
 }
 
 .pronunciation {
