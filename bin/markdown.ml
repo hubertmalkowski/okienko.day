@@ -178,16 +178,106 @@ let code_renderer () =
   in
   Cmarkit_renderer.make ~init_context ~block ()
 
-let to_html source =
-  let doc = Doc.of_string ~strict:false ~heading_auto_ids:true source in
+(* {1 Sidenotes}
+
+   Footnotes become Tufte side/margin notes, rendered where they are
+   referenced instead of in an endnotes list:
+   - [text[^1]] + [[^1]: note]      -> numbered sidenote
+   - [text[^a]] + [[^a]: {-} note]  -> unnumbered margin note
+     (the [{-}] marker is the tufte-pandoc convention).
+   Cmarkit_html renders footnote definition blocks as nothing and only emits
+   its endnotes section for footnote links it rendered itself, so claiming
+   those links here is enough. *)
+
+let margin_marker = "{-}"
+
+(* Strip a leading [{-}] from the note's first text node, if present. *)
+let rec strip_margin_marker = function
+  | Inline.Text (s, meta) when String.starts_with ~prefix:margin_marker s ->
+      let n = String.length margin_marker in
+      let rest = String.sub s n (String.length s - n) in
+      let rest =
+        if String.starts_with ~prefix:" " rest then
+          String.sub rest 1 (String.length rest - 1)
+        else rest
+      in
+      Some (Inline.Text (rest, meta))
+  | Inline.Inlines (first :: others, meta) ->
+      Option.map
+        (fun first -> Inline.Inlines (first :: others, meta))
+        (strip_margin_marker first)
+  | _ -> None
+
+(* A note lives inside a <span>, so render paragraphs inline (no <p>). *)
+let rec note_inlines block =
+  match block with
+  | Block.Paragraph (p, _) -> [ Block.Paragraph.inline p ]
+  | Block.Blocks (blocks, _) -> List.concat_map note_inlines blocks
+  | _ -> []
+
+let sidenote_renderer ~notes () =
+  let sidenotes = ref 0 and marginnotes = ref 0 in
+  let init_context _ _ =
+    sidenotes := 0;
+    marginnotes := 0
+  in
+  let inline ctx = function
+    | Inline.Link (link, _) -> (
+        let defs = Cmarkit_renderer.Context.get_defs ctx in
+        match Inline.Link.reference_definition defs link with
+        | Some (Block.Footnote.Def _) when not notes -> true (* drop *)
+        | Some (Block.Footnote.Def (fn, _)) ->
+            let open Cmarkit_renderer.Context in
+            let paragraphs = note_inlines (Block.Footnote.block fn) in
+            let margin, paragraphs =
+              match paragraphs with
+              | first :: rest -> (
+                  match strip_margin_marker first with
+                  | Some first -> (true, first :: rest)
+                  | None -> (false, paragraphs))
+              | [] -> (false, [])
+            in
+            let id =
+              if margin then (incr marginnotes; Printf.sprintf "mn-%d" !marginnotes)
+              else (incr sidenotes; Printf.sprintf "sn-%d" !sidenotes)
+            in
+            if margin then
+              string ctx
+                (Printf.sprintf
+                   {|<label for="%s" class="margin-toggle">&#8853;</label><input type="checkbox" id="%s" class="margin-toggle"/><span class="marginnote">|}
+                   id id)
+            else
+              string ctx
+                (Printf.sprintf
+                   {|<label for="%s" class="margin-toggle sidenote-number"></label><input type="checkbox" id="%s" class="margin-toggle"/><span class="sidenote">|}
+                   id id);
+            List.iteri
+              (fun i para ->
+                if i > 0 then string ctx "<br/><br/>";
+                Cmarkit_renderer.Context.inline ctx para)
+              paragraphs;
+            string ctx "</span>";
+            true
+        | _ -> false)
+    | _ -> false
+  in
+  Cmarkit_renderer.make ~init_context ~inline ()
+
+(* [notes:false] drops side/margin notes (for teasers and feed summaries);
+   [defs] resolves references whose definitions live elsewhere. *)
+let to_html ?(notes = true) ?defs source =
+  let doc = Doc.of_string ?defs ~strict:false ~heading_auto_ids:true source in
   let renderer =
+    (* Later renderers take precedence over earlier ones. *)
     Cmarkit_renderer.compose
-      (Cmarkit_html.renderer ~safe:false ())
-      (code_renderer ())
+      (Cmarkit_renderer.compose
+         (Cmarkit_html.renderer ~safe:false ())
+         (code_renderer ()))
+      (sidenote_renderer ~notes ())
   in
   doc |> smart_punctuation |> Cmarkit_renderer.doc_to_string renderer
 
-(* Everything before [<!--more-->] (like Hakyll's [teaserField]). *)
+(* Everything before [<!--more-->] (like Hakyll's [teaserField]), as source. *)
 let teaser source =
   let marker = "<!--more-->" in
   let lm = String.length marker and lh = String.length source in
@@ -197,3 +287,13 @@ let teaser source =
     else find (i + 1)
   in
   find 0
+
+(* The teaser of a post as HTML. It is parsed with the definitions of the
+   whole post (footnotes and reference links usually sit at the bottom,
+   after the cut), and notes are left out. *)
+let teaser_html ~full source =
+  Option.map
+    (fun prefix ->
+      let defs = Doc.defs (Doc.of_string ~strict:false full) in
+      to_html ~notes:false ~defs prefix)
+    (teaser source)

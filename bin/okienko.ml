@@ -87,7 +87,8 @@ let make_post path (meta, markdown) =
     date = date_of_name name;
     body = render markdown;
     (* Cut the source, not the HTML, so the teaser stays well-formed. *)
-    teaser = Option.map render (Markdown.teaser markdown);
+    teaser =
+      Option.map String.trim (Markdown.teaser_html ~full:markdown markdown);
   }
 
 let post_data p =

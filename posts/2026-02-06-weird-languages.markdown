@@ -8,9 +8,7 @@ The reason is that programming languages are not just tools but they shape the w
 
 While a language might strictly enforce a paradigm, the *concepts* are often transferable. A great example of this is [Effect-ts](https://effect.website/) - a Typescript library directly inspired by Scala's [ZIO](https://zio.dev/). The authors brought a "foreign" mental model (functional effects) into a mainstream language, creating something powerful.
 
-It kind of relates to the [Sapir-Whorf hypothesis](https://en.wikipedia.org/wiki/Linguistic_relativity). The hypothesis states that the language you speak influence your way of thinking and your worldview. In programming - every new language you learn gives you new mindset for solving problems. Your mind is 'reprogrammed' every time you try a language. <label for="mn-arrival" class="margin-toggle">&#8853;</label><input type="checkbox" id="mn-arrival" class="margin-toggle"/><span class="marginnote">
-btw there's a cool move called [Arrival](https://www.imdb.com/title/tt2543164/) that explores Sapir-Whorf hypothesis
-</span>
+It kind of relates to the [Sapir-Whorf hypothesis](https://en.wikipedia.org/wiki/Linguistic_relativity). The hypothesis states that the language you speak influence your way of thinking and your worldview. In programming - every new language you learn gives you new mindset for solving problems. Your mind is 'reprogrammed' every time you try a language.[^arrival]
 
 
 So, learn weird languages. Here is a short list of paradigm shifts worth your time:
@@ -25,3 +23,5 @@ So, learn weird languages. Here is a short list of paradigm shifts worth your ti
 You don't need to put them on your resume. Just choose a simple task to do in every new programming language you learn. For example, do the first 3 days of Advent of Code, or create a simple JSON parser. I'm sure you can figure something out.
 
 *A language that doesn't affect the way you think about programming, is not worth knowing.* ~ [Alan Perlis](https://www.cs.yale.edu/homes/perlis-alan/quotes.html)
+
+[^arrival]: {-} btw there's a cool move called [Arrival](https://www.imdb.com/title/tt2543164/) that explores Sapir-Whorf hypothesis
