@@ -14,16 +14,17 @@ let track_common =
 
 (* {1 Metadata} *)
 
+(* Pages may omit front matter entirely: no title means no <h1>. *)
 module Page_meta = struct
-  type t = { title : string }
+  type t = { title : string option }
 
   let entity_name = "Page"
-  let neutral = Error (Required.Required_metadata { entity = entity_name })
+  let neutral = Ok { title = None }
 
   let validate =
     let open Data.Validation in
     record (fun fields ->
-        let+ title = required fields "title" string in
+        let+ title = optional fields "title" string in
         { title })
 end
 
@@ -120,9 +121,9 @@ let all_posts =
 
 (* {1 Page context} *)
 
-let page_ctx ~title ~route ?(opengraph = Data.null) ?(posts = []) () : Ctx.t =
+let page_ctx ?title ~route ?(opengraph = Data.null) ?(posts = []) () : Ctx.t =
   [
-    ("title", Data.string title);
+    ("title", Data.option Data.string title);
     ("root", Data.string root_url);
     ("active", Data.string ("/" ^ route));
     ("opengraph", opengraph);
@@ -195,7 +196,7 @@ let index =
              (Path.rel [ "index.html" ])
           &&& all_posts)
       >>> lift (fun (((meta : Page_meta.t), content), posts) ->
-              let ctx = page_ctx ~title:meta.title ~route ~posts () in
+              let ctx = page_ctx ?title:meta.title ~route ~posts () in
               let params = List.map (fun (k, v) -> (k, Yocaml_jingoo.from v)) ctx in
               (ctx, Yocaml_jingoo.render params (ltrim content)))
       >>> apply_templates [ "default.html" ]

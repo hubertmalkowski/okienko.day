@@ -40,8 +40,15 @@ blockquote {
   text-decoration: none;
 }
 
+/* Title with its pronunciation underneath. */
+.logo {
+  display: flex;
+  flex-direction: column;
+}
+
 .site-title {
   font-size: 2rem;
+  line-height: 1.1;
 }
 
 .pronunciation {

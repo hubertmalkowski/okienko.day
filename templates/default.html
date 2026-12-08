@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{{ title }} - Okienko (Hubert Małkowski)</title>
+        <title>{% if title %}{{ title }} - {% endif %}Okienko (Hubert Małkowski)</title>
 
         <meta name="description" content="Author: Hubert Małkowski">
         <meta name="Autor" content="Hubert Małkowski">
@@ -42,8 +42,10 @@
 </head>
 <body>
     <header class="site-header">
-        <a class="site-title" href="/">Okienko</a>
-        <span class="pronunciation">/ɔˈkjɛŋ.kɔ/</span>
+        <div class="logo">
+            <a class="site-title" href="/">Okienko</a>
+            <span class="pronunciation">/ɔˈkjɛŋ.kɔ/</span>
+        </div>
         <nav>
             <a href="/"{% if active == "/index.html" %} data-active="true"{% endif %}>Home</a>
             <a href="/blog.html"{% if active == "/blog.html" %} data-active="true"{% endif %}>Blog</a>
@@ -53,7 +55,7 @@
     </header>
 
     <article>
-        <h1>{{ title }}</h1>
+        {% if title %}<h1>{{ title }}</h1>{% endif %}
         {{ yocaml_body | safe }}
     </article>
 </body>
